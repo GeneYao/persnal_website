@@ -1,5 +1,62 @@
 [
  {
+  "date": "2026-12-07",
+  "songs": [
+   {
+    "title": "Looking Up",
+    "artist": "Michel Petrucciani",
+    "cover": "michel-petrucciani-looking-up.jpg",
+    "blurb_zh": "爬山的時候跟朋友聊到的鋼琴家，他的音樂非常明亮開朗，就很像山裡的光線打在樹林裡，或是美麗的礦石，非常耀眼漂亮。",
+    "link": "https://www.youtube.com/watch?v=gD6GAS5CZtQ",
+    "spotify": "https://open.spotify.com/track/6i1WORWeJD92fYDhww2wYE",
+    "apple": "https://music.apple.com/tw/album/looking-up/724493176?i=724493240",
+    "genre": "Jazz · Fusion"
+   },
+   {
+    "title": "La javanaise",
+    "artist": "Juliette Gréco",
+    "cover": "juliette-greco-la-javanaise.jpg",
+    "blurb_zh": "下山後突然想到這首歌，一直很喜歡 Gainsbourg 寫的音樂，這首歌總是會勾起我浪漫的靈魂，常常會拿出來聽，也最喜歡這個版本。",
+    "link": "https://www.youtube.com/watch?v=iZg7K_tWscs",
+    "spotify": "https://open.spotify.com/track/65iTlX5095wn9JwqlDaFt4",
+    "apple": "https://music.apple.com/tw/album/la-javanaise/1444040748?i=1444040754",
+    "genre": "Chanson"
+   },
+   {
+    "title": "Générique",
+    "artist": "Miles Davis",
+    "cover": "miles-davis-generique.jpg",
+    "blurb_zh": "在 Oak Room 當天活動選的音樂，很喜歡 Miles Davis 這首歌小號不疾不徐的線條，很有印象派、非常詩意的感覺。",
+    "link": "https://www.youtube.com/watch?v=em0LbTF1fpg",
+    "spotify": "https://open.spotify.com/track/6ioSGQa5gdiNnxBvGQfdeK",
+    "apple": "https://music.apple.com/tw/album/g%C3%A9n%C3%A9rique-bof-ascenseur-pour-l%C3%A9chafaud/1389716930?i=1389717268",
+    "genre": "Jazz · Soundtrack"
+   },
+   {
+    "title": "Peace Piece",
+    "artist": "Bill Evans",
+    "cover": "bill-evans-peace-piece.jpg",
+    "blurb_zh": "對我而言很重要的一首歌，因為這首歌讓我跟老婆認識，這首歌總是帶給我們很多的平靜，看完 Bill Evans 的紀錄片後再聽，更有感覺了。",
+    "link": "https://www.youtube.com/watch?v=-49G2-0GBSA",
+    "spotify": "https://open.spotify.com/track/58yFroDNbzHpYzvicaC0de",
+    "apple": "https://music.apple.com/tw/album/peace-piece/1440926168?i=1440926603",
+    "genre": "Jazz · Solo Piano"
+   },
+   {
+    "title": "Pavane pour une infante défunte",
+    "artist": "Bertrand Chamayou",
+    "cover": "bertrand-chamayou-ravel-pavane.jpg",
+    "blurb_zh": "也是在 Oak Room 的活動中選的音樂，自從看了阿格麗希和趙成珍談拉威爾之後，就深深被拉威爾的音樂吸引。",
+    "link": "https://www.youtube.com/watch?v=cwL4nSb9am8",
+    "spotify": "https://open.spotify.com/track/3MRQn2RYo2VLYMoStnLRxu",
+    "apple": "https://music.apple.com/tw/album/pavane-pour-une-infante-d%C3%A9funte-m-19/1068269518?i=1068269726",
+    "genre": "Classical · Maurice Ravel"
+   }
+  ],
+  "hook": "南湖歸來",
+  "intro_zh": "爬完南湖了，被山裡的美景感動，也認識了好多新朋友，還有好多自我對話與感受需要消化。回來之後馬上就去 Oak Room 放歌，還去看了 Bill Evans 的紀錄片和《雲在兩千米》的 VR 電影，好多新的刺激，雖然充實，但需要好好休息一番。"
+ },
+ {
   "date": "2026-11-30",
   "songs": [
    {
