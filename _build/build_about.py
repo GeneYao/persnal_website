@@ -117,7 +117,7 @@ CSS = '''
       .partners li{ width:calc((100% - 30px) / 4); }
       .partners li > *, .partners li:not(.round) img{ border-radius:10px; }
       .exp li{ grid-template-columns:70px 1fr; gap:4px 10px; align-items:start; }
-      .exp .d{ padding-top:2px; font-size:11.5px; }
+      .exp .d{ grid-row:1 / span 2; align-self:center; font-size:11.5px; }
       .exp .l{ grid-column:2; }
       .facts div{ grid-template-columns:84px 1fr; }
     }
