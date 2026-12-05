@@ -106,6 +106,7 @@
   .hero .eyebrow{ margin: 16px 0 0; }
   .hero p.tagline{ margin-top: 22px; max-width: 46ch; font-size: 18px; color: var(--ink-soft); }
   .hero .cta-row{ margin-top: 34px; display:flex; gap:14px; flex-wrap:wrap; }
+  @media (max-width: 520px){ .hero .cta-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; } .hero .cta-row .btn{ justify-content:center; } }
 
   .btn{
     display:inline-flex; align-items:center; gap:8px;
@@ -170,6 +171,7 @@
   .gallery-nav[disabled]{ opacity:0; pointer-events:none; }
   @media (max-width:620px){ .gallery-nav{ width:36px; height:36px; } }
   .bio{ font-size: 22px; line-height: 1.9; color: var(--ink); max-width: 680px; margin-inline: auto; text-align: center; }
+  .bio-more{ text-align:center; margin: 30px 0 0; }
 
   /* ---- latest mix ---- */
   .latest{ margin-top: 32px; scroll-margin-top: 24px; }
@@ -385,8 +387,9 @@
           <span class="lang-zh">收聽作品</span><span class="lang-en">Listen</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M6 4h6v6"/></svg>
         </a>
+        <a class="btn" href="about/"><span class="lang-zh">關於我</span><span class="lang-en">About</span></a>
         <a class="btn" href="https://buttondown.com/geneyao" target="_blank" rel="noopener"><span class="lang-zh">訂閱電子報</span><span class="lang-en">Newsletter</span></a>
-        <a class="btn" href="articles/"><span class="lang-zh">文章</span><span class="lang-en">Articles</span></a>
+        <a class="btn" href="articles/"><span class="lang-zh">部落格</span><span class="lang-en">Blog</span></a>
       </div>
     </div>
     <div class="eq" aria-hidden="true">
@@ -415,6 +418,7 @@
     </div>
     <p class="bio lang-zh">熱愛有機、富有質地和靈魂的聲響，廣泛遊走在各種不同的音樂類型之間，以敏銳的選曲與細膩的編排，為空間裡的光線與空氣注入各式色彩，讓音樂的能量帶領你回歸本質，踏上一段模糊時間與空間邊界的沉浸式聽覺體驗。</p>
     <p class="bio lang-en">A love for organic, textured, soulful sound that moves freely across genres. Through sharp selection and careful arrangement, music brings color to the light and air of a space, and its energy returns everything to its essence, through an immersive listening experience that blurs the edges of time and space.</p>
+    <p class="bio-more"><a class="btn" href="about/"><span class="lang-zh">更多關於我</span><span class="lang-en">More About GeneYao</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M6 4h6v6"/></svg></a></p>
   </div>
 </section>
 

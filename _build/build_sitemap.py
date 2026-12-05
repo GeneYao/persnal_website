@@ -11,7 +11,7 @@ def lastmod(path):
         d = ''
     return d
 
-pages = [('index.html', '/', '1.0'), ('archive/index.html', '/archive/', '0.8'), ('songs/index.html', '/songs/', '0.8')]
+pages = [('index.html', '/', '1.0'), ('archive/index.html', '/archive/', '0.8'), ('songs/index.html', '/songs/', '0.8'), ('about/index.html', '/about/', '0.7')]
 for f in sorted(glob.glob(os.path.join(ROOT, 'mix', '*', 'index.html'))):
     slug = f.split(os.sep)[-2]; pages.append((f'mix/{slug}/index.html', f'/mix/{slug}/', '0.7'))
 for f in sorted(glob.glob(os.path.join(ROOT, 'playlists', '*', 'index.html'))):
