@@ -265,10 +265,10 @@ def redirect_page(target):
 
 def build_index(arts, covers):
     # /articles/  : latest articles of every series
-    main = ('  <header class="art-top">\n    <h1>最新文章</h1>\n  </header>\n'
+    main = ('  <header class="art-top">\n    <h1>部落格</h1>\n  </header>\n'
             f'  <ul class="art-list">\n{rows_html(arts, covers, CAT + "/", "../")}  </ul>\n  <div style="height:80px"></div>')
     write(os.path.join(OUT, 'articles', 'index.html'),
-          shell('最新文章', 'GeneYao 的文章：聽過的專輯與 Mix，以及怎麼遇見它們。', 'articles/', main, '../'))
+          shell('部落格', 'GeneYao 的文章：聽過的專輯與 Mix，以及怎麼遇見它們。', 'articles/', main, '../'))
     # /articles/albums/ : this series only
     main = ('  <header class="art-top">\n    <h1>Albums &amp; Mixes I Listened Through</h1>\n  </header>\n'
             f'  <ul class="art-list">\n{rows_html(arts, covers, "", "../../")}  </ul>\n  <div style="height:80px"></div>')
