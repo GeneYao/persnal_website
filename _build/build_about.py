@@ -58,24 +58,24 @@ def partner_li(zh, en, url, key):
 
 def s(slug): return ('DJ Set', f'https://geneyao.com/mix/{slug}/')
 
-# (date, (title zh, en), (venue zh, en), [(label, href)])
+# (date, (title zh, en), (city zh, en), [(label, href)])
 EVENTS = {
     '2026': [
         ('11.14–15', ('嘉義藝術日常 2026｜DJ 演出與全日歌單策劃', 'Art Week Chiayi 2026, DJ Set and Full Day Curation'),
-         ('嘉義舊監獄宿舍群 · 嘉義', 'Chiayi Old Prison Dormitories, Chiayi'),
+         ('嘉義', 'Chiayi'),
          [s('fire-in-motion'), ('歌單', 'https://geneyao.com/playlists/art-week-chiayi-2026/')]),
-        ('09.12', ("L'ultimo Tuffo",) * 2, ("L'Atelier de Mlle HO · 台北", "L'Atelier de Mlle HO, Taipei"), [s('lultimo-tuffo')]),
-        ('07.25', ('Yes Fil, We Can Boogie',) * 2, ('浪漫屋視聽歌唱城 · 台北', '浪漫屋視聽歌唱城, Taipei'), [s('yes-fil-we-can-boogie')]),
-        ('05.16', ('雨夜初見', 'Rainy Night at Chujian'), ('初見咖啡·藝文委託行 · 基隆', 'Chujian Café, Keelung'), [s('yu-ye-chu-jian')]),
-        ('04.11', ('The UNCLES’ × New Manual 台灣首次快閃', 'The UNCLES’ × New Manual First Taiwan Pop Up'), ('The UNCLES · 台北', 'The UNCLES, Taipei'), [s('the-indigo-blueprint')]),
-        ('03.07', ("L'Heure Dorée",) * 2, ("L'Atelier de Mlle HO · 台北", "L'Atelier de Mlle HO, Taipei"), [s('lheure-doree')]),
-        ('01.21', ("A Soulful Celebration @ Winnie's Birthday Party",) * 2, ('遊牧計劃 · 台北', 'Nomad Project, Taipei'), [s('winnies-birthday-party')]),
-        ('01.10', ('Organic Dream',) * 2, ('ResonanceXone · 桃園', 'ResonanceXone, Taoyuan'), [s('organic-dream')]),
+        ('09.12', ("L'Atelier de Mlle HO｜L'ultimo Tuffo",) * 2, ('台北', 'Taipei'), [s('lultimo-tuffo')]),
+        ('07.25', ("Fil's Birthday Party @ 浪漫屋",) * 2, ('台北', 'Taipei'), [s('yes-fil-we-can-boogie')]),
+        ('05.16', ('初見咖啡｜雨夜初見', 'Chujian Café｜Rainy Night at Chujian'), ('基隆', 'Keelung'), [s('yu-ye-chu-jian')]),
+        ('04.11', ('The UNCLES’ × New Manual 台灣首次快閃', 'The UNCLES’ × New Manual First Taiwan Pop Up'), ('台北', 'Taipei'), [s('the-indigo-blueprint')]),
+        ('03.07', ("L'Atelier de Mlle HO 五週年活動", "L'Atelier de Mlle HO 5th Anniversary"), ('台北', 'Taipei'), [s('lheure-doree')]),
+        ('01.21', ("Winnie's Birthday Party @ 遊牧計劃", "Winnie's Birthday Party @ Nomad Project"), ('台北', 'Taipei'), [s('winnies-birthday-party')]),
+        ('01.10', ('ResonanceXone',) * 2, ('桃園', 'Taoyuan'), [s('organic-dream')]),
     ],
     '2025': [
-        ('12.27', ('A Wash of Verdant Haze',) * 2, ('裏山 URAYAMA · 台北', 'URAYAMA, Taipei'), [s('a-wash-of-verdant-haze')]),
-        ('10.31', ('Bonne Soirée',) * 2, ('The UNCLES · 台北', 'The UNCLES, Taipei'), [s('bonne-soiree')]),
-        ('09.06', ('My First Set',) * 2, ('歐華飯店 · 台北', 'Riviera Hotel, Taipei'), [s('my-first-set')]),
+        ('12.27', ('裏山歲末季', 'URAYAMA Year End Season'), ('台北', 'Taipei'), [s('a-wash-of-verdant-haze')]),
+        ('10.31', ('Chato Lufsen MTO Event @ The UNCLES',) * 2, ('台北', 'Taipei'), [s('bonne-soiree')]),
+        ('09.06', ('第七屆「Interesting People」派對 @ 歐華飯店', 'The 7th “Interesting People” Party @ Riviera Hotel'), ('台北', 'Taipei'), [s('my-first-set')]),
     ],
 }
 
