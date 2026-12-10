@@ -407,6 +407,12 @@ TABS_JS = '''  <script>
   </script>
 '''
 
+# Seasonal Five Songs playlists: no page of their own, the card opens Spotify. Add one when its season is over.
+SEASONAL = [
+    {'season': '2026 Autumn', 'name': '秋收', 'cover': 'playlists/2026-autumn.jpg', 'count': 15,
+     'url': 'https://open.spotify.com/playlist/6cM4HZu6cJBbQ8zu0Gxeg0'},
+]
+
 def build_archive():
     cards = ''
     for i, m in enumerate(mixes):
@@ -422,10 +428,15 @@ def build_archive():
                    f'<div class="acover"><img src="../photos/{p["cover"]}" alt="{attr(p["title"]["zh"])} 封面" loading="lazy"></div>'
                    f'<h3>{title_lines(p["title"])}</h3>'
                    f'<div class="ameta">{len(p["items"])} PLAYLISTS · {n} TRACKS</div></a>\n')
+    for p in SEASONAL:
+        pcards += (f'    <a class="acard" href="{attr(p["url"])}" target="_blank" rel="noopener">'
+                   f'<div class="acover"><img src="../photos/{p["cover"]}" alt="{attr(p["season"] + " " + p["name"])} 歌單封面" loading="lazy"></div>'
+                   f'<h3>{esc(p["season"])}<br>{esc(p["name"])}</h3>'
+                   f'<div class="ameta">SPOTIFY ↗ · {p["count"]} TRACKS</div></a>\n')
     main = ('  <header class="arch-head">\n    <h1>Archive Mixes/<wbr>Playlists</h1>\n  </header>\n\n'
             '  <div class="arch-tabs" role="tablist">\n'
             f'    <button type="button" role="tab" data-tab="mixes" aria-selected="true">Mixes <i>{len(mixes)}</i></button>\n'
-            f'    <button type="button" role="tab" data-tab="playlists" aria-selected="false">Playlists <i>{len(playlists)}</i></button>\n'
+            f'    <button type="button" role="tab" data-tab="playlists" aria-selected="false">Playlists <i>{len(playlists) + len(SEASONAL)}</i></button>\n'
             '  </div>\n\n'
             f'  <section class="arch-grid" id="mixes">\n{cards}  </section>\n'
             f'  <section class="arch-grid" id="playlists" hidden>\n{pcards}  </section>\n' + TABS_JS)
