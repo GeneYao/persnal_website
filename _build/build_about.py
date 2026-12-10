@@ -1,6 +1,6 @@
 """One-page profile at about/.  Run from the repo root:  python3 _build/build_about.py"""
 import os
-from shell import ROOT, page_shell, esc, attr
+from shell import ROOT, page_shell, esc, attr, tpl
 
 def both(zh, en):
     if zh == en:
@@ -109,7 +109,15 @@ CSS = '''
     .exp .v{ display:block; font-size:13px; color:var(--ink-soft); }
     .exp .l{ display:flex; gap:12px; font-size:12.5px; white-space:nowrap; }
     .exp .l a{ color:var(--accent); text-underline-offset:3px; }
-    .about-end{ height:40px; }
+    .archive-link{ display:flex; align-items:center; gap:14px; margin-top:32px; padding:10px 24px 10px 10px; border:1px solid var(--accent); border-radius:999px; text-decoration:none; color:var(--ink); background:var(--surface); font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; transition:background .2s ease, transform .18s ease, box-shadow .2s ease; }
+    .archive-link:hover{ background:var(--accent-soft); transform:translateY(-2px); box-shadow:var(--shadow); }
+    .archive-link .ico{ flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; }
+    .archive-link .ico svg{ width:44px; height:44px; }
+    .archive-link .txt{ flex:1; min-width:0; }
+    .archive-link .sub{ display:block; margin-top:2px; color:var(--ink-soft); letter-spacing:.03em; text-transform:none; font-size:12px; }
+    .archive-link .arrow{ width:16px; height:16px; flex:0 0 auto; color:var(--accent); transition:transform .2s ease; }
+    .archive-link:hover .arrow{ transform:translate(2px,-2px); }
+    .about .sub-divider{ margin-top:40px; }
     @media (max-width:640px){
       .about-photos{ gap:7px; }
       .about-photos img{ border-radius:10px; }
@@ -125,7 +133,7 @@ CSS = '''
       :root, :root:not([data-theme="light"]){ --bg:#fff; --surface:#fff; --ink:#1c1d18; --ink-soft:#55574a; --accent:#4F6142; --line:rgba(0,0,0,.18); }
       @page{ margin:14mm 12mm; }
       body{ background:#fff; }
-      body::before, .lang-switch, .back, footer, .ct-block, .about-end{ display:none !important; }
+      body::before, .lang-switch, .back, footer, .ct-block, .archive-link, .sub-divider, .sub-sec{ display:none !important; }
       .wrap{ padding:0; max-width:none; }
       .about-head{ padding:0 0 16px; }
       .about-head h1{ font-size:38px; }
@@ -159,6 +167,8 @@ def build():
             ls = ''.join(f'<a href="{h}">' + (both('歌單', 'Playlists') if lab == '歌單' else lab) + ' ↗</a>' for lab, h in links)
             lis += f'<li><span class="d">{d}</span><span><span class="t">{both(*t)}</span><span class="v">{both(*v)}</span></span>' + (f'<span class="l">{ls}</span>' if ls else '') + '</li>'
         exp += f'<p class="year">{year}</p><ul class="exp">{lis}</ul>'
+    # wave divider + newsletter card, same block as a DJ set page
+    NEWSLETTER = tpl[tpl.index('  <div class="sub-divider"'):tpl.index('</section>', tpl.index('<section class="sub-sec">')) + len('</section>')] + '\n'
     main = f'''  <main class="about">
     <header class="about-head">
       <p class="eyebrow">Profile</p>
@@ -172,8 +182,16 @@ def build():
     <ul class="partners">{partners}</ul>
     <h2>{both('活動經歷', 'Selected Experience')}</h2>
     {exp}
-    <div class="about-end"></div>
-  </main>'''
+    <a class="archive-link" href="../archive/">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12.5 25v-3a9.5 9.5 0 0 1 19 0v3"/><rect x="9.5" y="24" width="6.5" height="10" rx="3"/><rect x="28" y="24" width="6.5" height="10" rx="3"/></svg>
+      </span>
+      <span class="txt">Archive Mixes/<wbr>Playlists
+        <span class="sub">{both('收錄所有 set 與歌單', 'Browse all sets and playlists')}</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M6 4h6v6"/></svg>
+    </a>
+{NEWSLETTER}  </main>'''
     page = page_shell('About', 'GeneYao 的簡介、合作單位與活動經歷', 'about/', main, '../', CSS=CSS, contact=True)
     os.makedirs(os.path.join(ROOT, 'about'), exist_ok=True)
     open(os.path.join(ROOT, 'about', 'index.html'), 'w', encoding='utf-8').write(page)
