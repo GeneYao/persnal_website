@@ -163,6 +163,8 @@ def build_week(i, w):
         intro += f'    <p class="intro recap lang-zh">{esc(w["intro_zh"])}</p>\n'
     if w.get('intro_en'):
         intro += f'    <p class="intro recap lang-en">{esc(w["intro_en"])}</p>\n'
+    intro += ('    <p class="head-actions"><a class="btn" href="https://buttondown.com/geneyao" target="_blank" rel="noopener">'
+              f'{MAIL}<span class="lang-zh">訂閱電子報</span><span class="lang-en">Subscribe</span></a></p>\n')
     newer = weeks[i - 1] if i > 0 else None
     older = weeks[i + 1] if i + 1 < len(weeks) else None
     nav = '  <nav class="week-nav">\n'
