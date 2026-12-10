@@ -81,6 +81,7 @@ CSS = '''
   .song .go svg+svg{ width:11px; height:11px; transition: transform .2s ease; }
   .song .go:hover svg+svg{ transform: translate(2px,-2px); }
   .songs-head .head-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  @media (max-width:420px){ .songs-head .head-actions{ gap:8px; } .songs-head .head-actions .btn{ padding:11px 14px; font-size:12px; letter-spacing:.04em; } }
   .season-pl{ text-align:center; margin:0; padding-top:32px; }
   .btn.spotify{ background:#1DB954; border-color:#1DB954; color:#191414; font-weight:700; }
   .btn.spotify svg:first-child{ fill:#191414; width:18px; height:18px; }
@@ -148,8 +149,9 @@ def season_link(date):
     name, url = season_of(date)
     if not url:
         return ''
+    year, season, zh = name.split()   # short label, so both buttons fit on one phone row
     return (f'<a class="btn pl" href="{attr(url)}" target="_blank" rel="noopener">'
-            f'{ICONS["Spotify"]}<span class="lang-zh">{esc(name)}歌單</span><span class="lang-en">{esc(name)} playlist</span></a>')
+            f'{ICONS["Spotify"]}<span class="lang-zh">{year} {esc(zh)}歌單</span><span class="lang-en">{year} {esc(season)}</span></a>')
 def season_button(date):
     name, url = season_of(date)
     if not url:

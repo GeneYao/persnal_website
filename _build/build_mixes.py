@@ -485,13 +485,27 @@ def build_playlist(p):
     write_page(f'playlists/{p["slug"]}/', p['title']['zh'], p['intro']['zh'], 'photos/' + p['cover'],
                '../../archive/#playlists', 'Playlists', main, mix_tail())
 
+PAIR_CSS = '''  <style>
+  /* Chinese labels only: the English ones are too long for one phone row, so they keep wrapping. */
+  @media (max-width:430px){
+    #page[data-lang="zh"] .mix-hero .action-row.pair{ flex-wrap:nowrap; gap:8px; }
+    #page[data-lang="zh"] .mix-hero .action-row.pair .btn{ padding:0 11px; gap:6px; font-size:11px; letter-spacing:.02em; white-space:nowrap; }
+  }
+  @media (max-width:350px){
+    #page[data-lang="zh"] .mix-hero .action-row.pair{ gap:6px; }
+    #page[data-lang="zh"] .mix-hero .action-row.pair .btn{ padding:0 8px; gap:4px; font-size:10px; letter-spacing:0; }
+    #page[data-lang="zh"] .mix-hero .action-row.pair .btn svg{ width:12px; height:12px; }
+  }
+  </style>
+'''
+
 def build_season(p):
     """Seasonal playlist page: same header as an event playlist, one flat tracklist."""
     weeks = season_tracks(p)
     n = sum(len(t) for _, t in weeks)
     icon = re.search(r'<svg.*?</svg>', spot_tpl, re.S).group(0)
     title = f'{p["season"]} {p["name"]}'
-    main = (CURATION_CSS + '  <section class="mix-hero">\n'
+    main = (CURATION_CSS + PAIR_CSS + '  <section class="mix-hero">\n'
             f'    <div class="cover"><img src="../../photos/{p["cover"]}" alt="{attr(title)} 歌單封面"></div>\n'
             '    <div>\n      <p class="eyebrow">Seasonal Playlist</p>\n'
             f'      <h1>{esc(p["season"])}<br>{esc(p["name"])}</h1>\n'
@@ -499,7 +513,7 @@ def build_season(p):
             f'      <div class="meta dur">{len(weeks)} WEEKS · {n} TRACKS</div>\n'
             f'      <p class="desc">{both(p["intro"]["zh"], p["intro"]["en"])}</p>\n'
             '      <p class="credit">Presented by GeneYao</p>\n'
-            '      <div class="action-row">\n'
+            '      <div class="action-row pair">\n'
             f'        <a class="btn solid" href="{attr(p["url"])}" target="_blank" rel="noopener">{icon}{both("在 Spotify 收聽", "Listen on Spotify")}</a>\n'
             f'        <a class="btn" href="../../songs/">{both("查看每週五首歌企劃", "View Five Songs for This Week")} {ARROW_SVG}</a>\n'
             '      </div>\n    </div>\n  </section>\n'
