@@ -170,6 +170,7 @@
   @media (max-width: 760px){ .video-embed .frame{ width:88%; margin-inline:auto; border-radius:14px; } }
   .more{ text-align:center; padding-block: 16px 40px; }
   .sub-sec{ padding-block: 0 80px; }
+  .sub-sec h2.sub-title{ margin:0 0 20px; font-size:30px; text-align:center; }
   .sub-sec .wrap{ padding-inline: 0; }   /* the section already sits inside a .wrap: avoid doubling the side padding on phones */
   .sub-divider{ display:flex; justify-content:center; color: var(--accent); opacity:.7; padding-block: 8px 48px; }
   .sub-divider svg{ width:96px; height:18px; }
@@ -284,71 +285,29 @@
       <p class="credit">Presented by GeneYao</p>
       <div class="action-row">
         <a class="btn solid" href="https://open.spotify.com/playlist/6cM4HZu6cJBbQ8zu0Gxeg0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M6.8 10.2c3.3-1 7.2-.7 9.9 1M7 13.2c2.7-.8 6-.6 8.3.9M7.3 16c2.2-.6 4.7-.5 6.6.7"/></svg><span class="lang-zh">在 Spotify 收聽</span><span class="lang-en">Listen on Spotify</span></a>
-        <a class="btn" href="../../songs/"><span class="lang-zh">每週五首歌</span><span class="lang-en">Five Songs for This Week</span> <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        <a class="btn" href="../../songs/"><span class="lang-zh">查看每週五首歌企劃</span><span class="lang-en">View Five Songs for This Week</span> <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
       </div>
     </div>
   </section>
-  <style>
-  .tl-tabs{ display:grid; grid-template-columns: repeat(4, 1fr); margin-top: 22px; border-bottom:1px solid var(--line); }
-  .tl-tabs button{ display:flex; flex-direction:column; align-items:center; gap:3px; margin:0 0 -1px; padding:8px 4px 12px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color: var(--ink-soft); font-family:inherit; cursor:pointer; transition: color .2s ease, border-color .2s ease; }
-  .tl-tabs button:hover{ color: var(--ink); }
-  .tl-tabs .n{ font-size:15.5px; white-space:nowrap; }
-  .tl-tabs .t{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.04em; color: var(--ink-soft); }
-  .tl-tabs button[aria-selected="true"]{ color: var(--ink); border-bottom-color: var(--accent); }
-  .tl-tabs button[aria-selected="true"] .n{ font-weight:700; }
-  .tl-tabs button[aria-selected="true"] .t{ color: var(--accent); }
-  .tl-info{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin: 18px 0 0; font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.04em; color: var(--ink-soft); }
-  .tl-info a{ color: var(--accent); text-decoration:none; }
-  .tracklist .tl-panel ol{ margin-top: 14px; }
-  .tl-panel[hidden]{ display:none; }
-  </style>
-  <style>.tl-tabs{ grid-template-columns: repeat(3, 1fr); }</style>
-  <section class="tracklist" id="sets">
+  <section class="tracklist">
     <h2><span class="lang-zh">曲目清單</span><span class="lang-en">Tracklist</span></h2>
-    <div class="tl-tabs" role="tablist">
-      <button type="button" role="tab" id="tab-0" aria-controls="set-0" aria-selected="true"><span class="n">10.19</span><span class="t"><span class="lang-zh">5 首</span><span class="lang-en">5 tracks</span></span></button>
-      <button type="button" role="tab" id="tab-1" aria-controls="set-1" aria-selected="false"><span class="n">10.26</span><span class="t"><span class="lang-zh">5 首</span><span class="lang-en">5 tracks</span></span></button>
-      <button type="button" role="tab" id="tab-2" aria-controls="set-2" aria-selected="false"><span class="n">11.02</span><span class="t"><span class="lang-zh">5 首</span><span class="lang-en">5 tracks</span></span></button>
-    </div>
-    <div class="tl-panel" role="tabpanel" id="set-0" aria-labelledby="tab-0">
-      <p class="tl-info"><span>Five Songs for This Week 10.19</span><a href="../../songs/2026-10-19/"><span class="lang-zh">看這週的推薦</span><span class="lang-en">Read the weekly picks</span> ↗</a></p>
-      <ol>
+    <ol>
         <li><span class="no">1.</span><span class="tx">Gábor Szabó - Song of Injured Love</span></li>
         <li><span class="no">2.</span><span class="tx">Thee Marloes - I'd Be Lost</span></li>
         <li><span class="no">3.</span><span class="tx">Carthago - Hanen</span></li>
         <li><span class="no">4.</span><span class="tx">Nick Drake - One Of These Things First</span></li>
         <li><span class="no">5.</span><span class="tx">Ebi - Kaze</span></li>
-      </ol>
-    </div>
-    <div class="tl-panel" role="tabpanel" id="set-1" aria-labelledby="tab-1" hidden>
-      <p class="tl-info"><span>Five Songs for This Week 10.26</span><a href="../../songs/2026-10-26/"><span class="lang-zh">看這週的推薦</span><span class="lang-en">Read the weekly picks</span> ↗</a></p>
-      <ol>
-        <li><span class="no">1.</span><span class="tx">Explosions In The Sky - First Breath After Coma</span></li>
-        <li><span class="no">2.</span><span class="tx">Okonski - October</span></li>
-        <li><span class="no">3.</span><span class="tx">鈴木宏昌 Hiromasa Suzuki - High-Flying</span></li>
-        <li><span class="no">4.</span><span class="tx">Deniece Williams - Free</span></li>
-        <li><span class="no">5.</span><span class="tx">寺尾聰 Akira Terao - 出航 SASURAI</span></li>
-      </ol>
-    </div>
-    <div class="tl-panel" role="tabpanel" id="set-2" aria-labelledby="tab-2" hidden>
-      <p class="tl-info"><span>Five Songs for This Week 11.02</span><a href="../../songs/2026-11-02/"><span class="lang-zh">看這週的推薦</span><span class="lang-en">Read the weekly picks</span> ↗</a></p>
-      <ol>
-        <li><span class="no">1.</span><span class="tx">Jerry Garcia Band - Love In The Afternoon</span></li>
-        <li><span class="no">2.</span><span class="tx">王菲 Faye Wong - 打錯了</span></li>
-        <li><span class="no">3.</span><span class="tx">Rob Galbraith - Daytime's For Sleeping</span></li>
-        <li><span class="no">4.</span><span class="tx">Airiel - In Your Room</span></li>
-        <li><span class="no">5.</span><span class="tx">坂本龍一 Ryuichi Sakamoto - Dream</span></li>
-      </ol>
-    </div>
-    <script>
-    (function(){
-      var box = document.getElementById('sets');
-      var tabs = box.querySelectorAll('.tl-tabs button');
-      tabs.forEach(function(b){ b.addEventListener('click', function(){
-        tabs.forEach(function(t){ var on = t === b; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
-      }); });
-    })();
-    </script>
+        <li><span class="no">6.</span><span class="tx">Explosions In The Sky - First Breath After Coma</span></li>
+        <li><span class="no">7.</span><span class="tx">Okonski - October</span></li>
+        <li><span class="no">8.</span><span class="tx">鈴木宏昌 Hiromasa Suzuki - High-Flying</span></li>
+        <li><span class="no">9.</span><span class="tx">Deniece Williams - Free</span></li>
+        <li><span class="no">10.</span><span class="tx">寺尾聰 Akira Terao - 出航 SASURAI</span></li>
+        <li><span class="no">11.</span><span class="tx">Jerry Garcia Band - Love In The Afternoon</span></li>
+        <li><span class="no">12.</span><span class="tx">王菲 Faye Wong - 打錯了</span></li>
+        <li><span class="no">13.</span><span class="tx">Rob Galbraith - Daytime's For Sleeping</span></li>
+        <li><span class="no">14.</span><span class="tx">Airiel - In Your Room</span></li>
+        <li><span class="no">15.</span><span class="tx">坂本龍一 Ryuichi Sakamoto - Dream</span></li>
+    </ol>
   </section>
   <section class="more">
     <a class="btn solid" href="../../archive/">
@@ -362,6 +321,7 @@
   </div>
   <section class="sub-sec">
     <div class="wrap">
+      <h2 class="sub-title"><span class="lang-zh">每週五首歌企劃</span><span class="lang-en">Weekly Newsletter</span></h2>
       <div class="sub-card">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg>

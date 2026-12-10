@@ -407,7 +407,7 @@ TABS_JS = '''  <script>
   </script>
 '''
 
-# Seasonal Five Songs playlists: one page each (playlists/<slug>/), tracks read week by week from songs.json.
+# Seasonal Five Songs playlists: one page each (playlists/<slug>/), tracks collected from the listed weeks in songs.json.
 # Add a season here once it is over.
 SEASONAL = [
     {'slug': '2026-autumn', 'season': '2026 Autumn', 'name': '秋收', 'cover': 'playlists/2026-autumn.jpg',
@@ -486,21 +486,10 @@ def build_playlist(p):
                '../../archive/#playlists', 'Playlists', main, mix_tail())
 
 def build_season(p):
-    """Seasonal playlist page: same header as an event playlist, tracklist with one tab per week."""
+    """Seasonal playlist page: same header as an event playlist, one flat tracklist."""
     weeks = season_tracks(p)
     n = sum(len(t) for _, t in weeks)
     icon = re.search(r'<svg.*?</svg>', spot_tpl, re.S).group(0)
-    tabs = panels = ''
-    for i, (d, tracks) in enumerate(weeks):
-        on = i == 0
-        md = d[5:].replace('-', '.')
-        count = both(f'{len(tracks)} 首', f'{len(tracks)} tracks')
-        tabs += (f'      <button type="button" role="tab" id="tab-{i}" aria-controls="set-{i}" aria-selected="{str(on).lower()}">'
-                 f'<span class="n">{md}</span><span class="t">{count}</span></button>\n')
-        panels += (f'    <div class="tl-panel" role="tabpanel" id="set-{i}" aria-labelledby="tab-{i}"{"" if on else " hidden"}>\n'
-                   f'      <p class="tl-info"><span>Five Songs for This Week {md}</span>'
-                   f'<a href="../../songs/{d}/">{both("看這週的推薦", "Read the weekly picks")} ↗</a></p>\n'
-                   f'      <ol>\n{track_lis(tracks)}\n      </ol>\n    </div>\n')
     title = f'{p["season"]} {p["name"]}'
     main = (CURATION_CSS + '  <section class="mix-hero">\n'
             f'    <div class="cover"><img src="../../photos/{p["cover"]}" alt="{attr(title)} 歌單封面"></div>\n'
@@ -512,12 +501,11 @@ def build_season(p):
             '      <p class="credit">Presented by GeneYao</p>\n'
             '      <div class="action-row">\n'
             f'        <a class="btn solid" href="{attr(p["url"])}" target="_blank" rel="noopener">{icon}{both("在 Spotify 收聽", "Listen on Spotify")}</a>\n'
-            f'        <a class="btn" href="../../songs/">{both("每週五首歌", "Five Songs for This Week")} {ARROW_SVG}</a>\n'
+            f'        <a class="btn" href="../../songs/">{both("查看每週五首歌企劃", "View Five Songs for This Week")} {ARROW_SVG}</a>\n'
             '      </div>\n    </div>\n  </section>\n'
-            + SETS_CSS + f'  <style>.tl-tabs{{ grid-template-columns: repeat({len(weeks)}, 1fr); }}</style>\n'
-            '  <section class="tracklist" id="sets">\n'
+            '  <section class="tracklist">\n'
             '    <h2><span class="lang-zh">曲目清單</span><span class="lang-en">Tracklist</span></h2>\n'
-            f'    <div class="tl-tabs" role="tablist">\n{tabs}    </div>\n{panels}{SETS_JS}  </section>\n')
+            f'    <ol>\n{track_lis([t for _, ts in weeks for t in ts])}\n    </ol>\n  </section>\n')
     write_page(f'playlists/{p["slug"]}/', title, p['intro']['zh'], 'photos/' + p['cover'],
                '../../archive/#playlists', 'Playlists', main, mix_tail())
 

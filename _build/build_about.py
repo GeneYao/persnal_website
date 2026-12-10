@@ -75,7 +75,7 @@ EVENTS = {
     '2025': [
         ('12.27', ('裏山歲末季', 'URAYAMA Year End Season'), ('台北', 'Taipei'), [s('a-wash-of-verdant-haze')]),
         ('10.31', ('Chato Lufsen MTO Event @ The UNCLES',) * 2, ('台北', 'Taipei'), [s('bonne-soiree')]),
-        ('09.06', ('第七屆「Interesting People」派對 @ 歐華飯店', 'The 7th “Interesting People” Party @ Riviera Hotel'), ('台北', 'Taipei'), [s('my-first-set')]),
+        ('09.06', ('The 7th “Interesting People” Party @ Riviera Hotel',) * 2, ('台北', 'Taipei'), [s('my-first-set')]),
     ],
 }
 
@@ -109,7 +109,7 @@ CSS = '''
     .exp .v{ display:block; font-size:13px; color:var(--ink-soft); }
     .exp .l{ display:flex; gap:12px; font-size:12.5px; white-space:nowrap; }
     .exp .l a{ color:var(--accent); text-underline-offset:3px; }
-    .archive-link{ display:flex; align-items:center; gap:14px; margin-top:32px; padding:10px 24px 10px 10px; border:1px solid var(--accent); border-radius:999px; text-decoration:none; color:var(--ink); background:var(--surface); font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; transition:background .2s ease, transform .18s ease, box-shadow .2s ease; }
+    .archive-link{ display:flex; align-items:center; gap:14px; padding:10px 24px 10px 10px; border:1px solid var(--accent); border-radius:999px; text-decoration:none; color:var(--ink); background:var(--surface); font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; transition:background .2s ease, transform .18s ease, box-shadow .2s ease; }
     .archive-link:hover{ background:var(--accent-soft); transform:translateY(-2px); box-shadow:var(--shadow); }
     .archive-link .ico{ flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; }
     .archive-link .ico svg{ width:44px; height:44px; }
@@ -133,7 +133,7 @@ CSS = '''
       :root, :root:not([data-theme="light"]){ --bg:#fff; --surface:#fff; --ink:#1c1d18; --ink-soft:#55574a; --accent:#4F6142; --line:rgba(0,0,0,.18); }
       @page{ margin:14mm 12mm; }
       body{ background:#fff; }
-      body::before, .lang-switch, .back, footer, .ct-block, .archive-link, .sub-divider, .sub-sec{ display:none !important; }
+      body::before, .lang-switch, .back, footer, .ct-block, .archive-link, .about h2.np, .sub-divider, .sub-sec{ display:none !important; }
       .wrap{ padding:0; max-width:none; }
       .about-head{ padding:0 0 16px; }
       .about-head h1{ font-size:38px; }
@@ -182,6 +182,7 @@ def build():
     <ul class="partners">{partners}</ul>
     <h2>{both('活動經歷', 'Selected Experience')}</h2>
     {exp}
+    <h2 class="np">{both('作品與歌單', 'Mixes and Playlists')}</h2>
     <a class="archive-link" href="../archive/">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12.5 25v-3a9.5 9.5 0 0 1 19 0v3"/><rect x="9.5" y="24" width="6.5" height="10" rx="3"/><rect x="28" y="24" width="6.5" height="10" rx="3"/></svg>
