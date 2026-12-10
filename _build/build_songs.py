@@ -141,8 +141,17 @@ SEASON_LISTS = [
     ('2026-11-07', '2026 Winter 冬藏', 'https://open.spotify.com/playlist/2ZvkI7NR1FatH5lTJzXOeU'),
     ('2027-02-04', None, None),
 ]
+def season_of(date):
+    return next(((n, u) for start, n, u in reversed(SEASON_LISTS) if date >= start), (None, None))
+def season_link(date):
+    """Quiet outlined version for the top of a weekly page, next to the subscribe button."""
+    name, url = season_of(date)
+    if not url:
+        return ''
+    return (f'<a class="btn pl" href="{attr(url)}" target="_blank" rel="noopener">'
+            f'{ICONS["Spotify"]}<span class="lang-zh">{esc(name)}歌單</span><span class="lang-en">{esc(name)} playlist</span></a>')
 def season_button(date):
-    name, url = next(((n, u) for start, n, u in reversed(SEASON_LISTS) if date >= start), (None, None))
+    name, url = season_of(date)
     if not url:
         return ''
     return (f'  <p class="season-pl"><a class="btn spotify" href="{attr(url)}" target="_blank" rel="noopener">'
@@ -180,7 +189,8 @@ def build_week(i, w):
         intro += f'    <p class="intro recap lang-zh">{esc(w["intro_zh"])}</p>\n'
     if w.get('intro_en'):
         intro += f'    <p class="intro recap lang-en">{esc(w["intro_en"])}</p>\n'
-    intro += ('    <p class="head-actions"><a class="btn" href="https://buttondown.com/geneyao" target="_blank" rel="noopener">'
+    intro += ('    <p class="head-actions">' + season_link(w['date']) +
+              '<a class="btn" href="https://buttondown.com/geneyao" target="_blank" rel="noopener">'
               f'{MAIL}<span class="lang-zh">訂閱電子報</span><span class="lang-en">Subscribe</span></a></p>\n')
     newer = weeks[i - 1] if i > 0 else None
     older = weeks[i + 1] if i + 1 < len(weeks) else None
