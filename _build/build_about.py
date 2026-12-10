@@ -118,6 +118,7 @@ CSS = '''
     .archive-link .arrow{ width:16px; height:16px; flex:0 0 auto; color:var(--accent); transition:transform .2s ease; }
     .archive-link:hover .arrow{ transform:translate(2px,-2px); }
     .about .sub-divider{ margin-top:40px; }
+    .about .sub-divider + h2{ margin-top:0; }
     @media (max-width:640px){
       .about-photos{ gap:7px; }
       .about-photos img{ border-radius:10px; }
@@ -169,6 +170,7 @@ def build():
         exp += f'<p class="year">{year}</p><ul class="exp">{lis}</ul>'
     # wave divider + newsletter card, same block as a DJ set page
     NEWSLETTER = tpl[tpl.index('  <div class="sub-divider"'):tpl.index('</section>', tpl.index('<section class="sub-sec">')) + len('</section>')] + '\n'
+    WAVE = NEWSLETTER[:NEWSLETTER.index('  <section class="sub-sec">')]
     main = f'''  <main class="about">
     <header class="about-head">
       <p class="eyebrow">Profile</p>
@@ -182,7 +184,7 @@ def build():
     <ul class="partners">{partners}</ul>
     <h2>{both('活動經歷', 'Selected Experience')}</h2>
     {exp}
-    <h2 class="np">{both('作品與歌單', 'Mixes and Playlists')}</h2>
+{WAVE}    <h2 class="np">{both('作品與歌單', 'Mixes and Playlists')}</h2>
     <a class="archive-link" href="../archive/">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12.5 25v-3a9.5 9.5 0 0 1 19 0v3"/><rect x="9.5" y="24" width="6.5" height="10" rx="3"/><rect x="28" y="24" width="6.5" height="10" rx="3"/></svg>
