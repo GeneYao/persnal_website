@@ -407,11 +407,21 @@ TABS_JS = '''  <script>
   </script>
 '''
 
-# Seasonal Five Songs playlists: no page of their own, the card opens Spotify. Add one when its season is over.
+# Seasonal Five Songs playlists: one page each (playlists/<slug>/), tracks read week by week from songs.json.
+# Add a season here once it is over.
 SEASONAL = [
-    {'season': '2026 Autumn', 'name': '秋收', 'cover': 'playlists/2026-autumn.jpg', 'count': 15,
-     'url': 'https://open.spotify.com/playlist/6cM4HZu6cJBbQ8zu0Gxeg0'},
+    {'slug': '2026-autumn', 'season': '2026 Autumn', 'name': '秋收', 'cover': 'playlists/2026-autumn.jpg',
+     'url': 'https://open.spotify.com/playlist/6cM4HZu6cJBbQ8zu0Gxeg0',
+     'weeks': ['2026-10-19', '2026-10-26', '2026-11-02'],
+     'when': {'zh': '2026.08.07 – 11.06 · 立秋到立冬', 'en': '2026.08.07 – 11.06 · Start of Autumn to Start of Winter'},
+     'intro': {'zh': '立秋到立冬之間，每週一分享的五首歌，都整理到這份歌單裡了。歡迎大家蒐藏聆聽！',
+               'en': 'Five songs shared every Monday, from the Start of Autumn to the Start of Winter, gathered into one playlist. Enjoy the listening.'}},
 ]
+songs = json.load(open(os.path.join(B, 'songs.json'), encoding='utf-8'))
+
+def season_tracks(p):
+    by_date = {w['date']: w['songs'] for w in songs}
+    return [(d, [f'{x["artist"]} - {x["title"]}' for x in by_date[d]]) for d in p['weeks']]
 
 def build_archive():
     cards = ''
@@ -429,10 +439,10 @@ def build_archive():
                    f'<h3>{title_lines(p["title"])}</h3>'
                    f'<div class="ameta">{len(p["items"])} PLAYLISTS · {n} TRACKS</div></a>\n')
     for p in SEASONAL:
-        pcards += (f'    <a class="acard" href="{attr(p["url"])}" target="_blank" rel="noopener">'
+        pcards += (f'    <a class="acard" href="../playlists/{p["slug"]}/">'
                    f'<div class="acover"><img src="../photos/{p["cover"]}" alt="{attr(p["season"] + " " + p["name"])} 歌單封面" loading="lazy"></div>'
                    f'<h3>{esc(p["season"])}<br>{esc(p["name"])}</h3>'
-                   f'<div class="ameta">SPOTIFY ↗ · {p["count"]} TRACKS</div></a>\n')
+                   f'<div class="ameta">{len(p["weeks"])} WEEKS · {sum(len(t) for _, t in season_tracks(p))} TRACKS</div></a>\n')
     main = ('  <header class="arch-head">\n    <h1>Archive Mixes/<wbr>Playlists</h1>\n  </header>\n\n'
             '  <div class="arch-tabs" role="tablist">\n'
             f'    <button type="button" role="tab" data-tab="mixes" aria-selected="true">Mixes <i>{len(mixes)}</i></button>\n'
@@ -475,9 +485,47 @@ def build_playlist(p):
     write_page(f'playlists/{p["slug"]}/', p['title']['zh'], p['intro']['zh'], 'photos/' + p['cover'],
                '../../archive/#playlists', 'Playlists', main, mix_tail())
 
+def build_season(p):
+    """Seasonal playlist page: same header as an event playlist, tracklist with one tab per week."""
+    weeks = season_tracks(p)
+    n = sum(len(t) for _, t in weeks)
+    icon = re.search(r'<svg.*?</svg>', spot_tpl, re.S).group(0)
+    tabs = panels = ''
+    for i, (d, tracks) in enumerate(weeks):
+        on = i == 0
+        md = d[5:].replace('-', '.')
+        count = both(f'{len(tracks)} 首', f'{len(tracks)} tracks')
+        tabs += (f'      <button type="button" role="tab" id="tab-{i}" aria-controls="set-{i}" aria-selected="{str(on).lower()}">'
+                 f'<span class="n">{md}</span><span class="t">{count}</span></button>\n')
+        panels += (f'    <div class="tl-panel" role="tabpanel" id="set-{i}" aria-labelledby="tab-{i}"{"" if on else " hidden"}>\n'
+                   f'      <p class="tl-info"><span>Five Songs for This Week {md}</span>'
+                   f'<a href="../../songs/{d}/">{both("看這週的推薦", "Read the weekly picks")} ↗</a></p>\n'
+                   f'      <ol>\n{track_lis(tracks)}\n      </ol>\n    </div>\n')
+    title = f'{p["season"]} {p["name"]}'
+    main = (CURATION_CSS + '  <section class="mix-hero">\n'
+            f'    <div class="cover"><img src="../../photos/{p["cover"]}" alt="{attr(title)} 歌單封面"></div>\n'
+            '    <div>\n      <p class="eyebrow">Seasonal Playlist</p>\n'
+            f'      <h1>{esc(p["season"])}<br>{esc(p["name"])}</h1>\n'
+            f'      <div class="meta when">{both(p["when"]["zh"], p["when"]["en"])}</div>\n'
+            f'      <div class="meta dur">{len(weeks)} WEEKS · {n} TRACKS</div>\n'
+            f'      <p class="desc">{both(p["intro"]["zh"], p["intro"]["en"])}</p>\n'
+            '      <p class="credit">Presented by GeneYao</p>\n'
+            '      <div class="action-row">\n'
+            f'        <a class="btn solid" href="{attr(p["url"])}" target="_blank" rel="noopener">{icon}{both("在 Spotify 收聽", "Listen on Spotify")}</a>\n'
+            f'        <a class="btn" href="../../songs/">{both("每週五首歌", "Five Songs for This Week")} {ARROW_SVG}</a>\n'
+            '      </div>\n    </div>\n  </section>\n'
+            + SETS_CSS + f'  <style>.tl-tabs{{ grid-template-columns: repeat({len(weeks)}, 1fr); }}</style>\n'
+            '  <section class="tracklist" id="sets">\n'
+            '    <h2><span class="lang-zh">曲目清單</span><span class="lang-en">Tracklist</span></h2>\n'
+            f'    <div class="tl-tabs" role="tablist">\n{tabs}    </div>\n{panels}{SETS_JS}  </section>\n')
+    write_page(f'playlists/{p["slug"]}/', title, p['intro']['zh'], 'photos/' + p['cover'],
+               '../../archive/#playlists', 'Playlists', main, mix_tail())
+
 for i, m in enumerate(mixes):
     build_detail(m, i)
 for p in playlists:
     build_playlist(p)
+for p in SEASONAL:
+    build_season(p)
 build_archive()
-print('built', len(mixes), 'mix pages +', len(playlists), 'playlist pages + archive')
+print('built', len(mixes), 'mix pages +', len(playlists) + len(SEASONAL), 'playlist pages + archive')
