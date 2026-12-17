@@ -433,13 +433,13 @@
     <h2>My Mix/Playlist</h2>
     <div class="latest" id="latest">
       <div class="latest-card" id="latestCard">
-        <img src="photos/mix-fire-in-motion.jpg" alt="Fire in Motion mix artwork" loading="lazy">
+        <img src="photos/mix-huanchang-rensheng.jpg" alt="歡唱人生 mix artwork" loading="lazy">
         <div>
           <p class="eyebrow">Latest Mix</p>
-          <h3><a href="mix/fire-in-motion/">Fire in Motion | Live at Art Week Chiayi 2026</a></h3>
-          <p class="lang-zh">午後的光轉為金黃，從 Balearic、world groove 一路走到 house，跟著最後的陽光一起慢慢落下。</p>
-          <p class="lang-en">An 18-track golden hour set, from Balearic and world grooves into house.</p>
-          <a class="go" href="mix/fire-in-motion/">
+          <h3><a href="mix/huanchang-rensheng/">歡唱人生 | 基隆の老派午後 · 國台語老歌 DJ Set</a></h3>
+          <p class="lang-zh">那些年的國台語老歌，在基隆三連棟的老派卡啦OK裡，陪大家喝茶、聽歌、唱歌，度過一個悠閒的午後。</p>
+          <p class="lang-en">An 18-track old school karaoke afternoon of classic Mandarin and Taiwanese songs.</p>
+          <a class="go" href="mix/huanchang-rensheng/">
             <span class="lang-zh">查看歌單與曲目</span><span class="lang-en">Details &amp; tracklist</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M6 4h6v6"/></svg>
           </a>
@@ -455,10 +455,10 @@
               <div class="wave-layer wave-fill" id="waveFill" aria-hidden="true"></div>
               <input type="range" class="mix-seek" id="mixSeek" min="0" max="1000" value="0" aria-label="Seek">
             </div>
-            <div class="mix-time"><span id="mixCur">0:00</span><span id="mixDur">1:15:49</span></div>
+            <div class="mix-time"><span id="mixCur">0:00</span><span id="mixDur">1:08:14</span></div>
           </div>
         </div>
-        <iframe class="mix-frame" id="mixFrame" title="SoundCloud player" aria-hidden="true" tabindex="-1" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fgeneyao%2Ffire-in-motion-live-at-art&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+        <iframe class="mix-frame" id="mixFrame" title="SoundCloud player" aria-hidden="true" tabindex="-1" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fgeneyao%2Fhuanchang-rensheng-dj-set&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
       </div>
       <a class="curation-link" href="playlists/art-week-chiayi-2026/">
         <img class="thumb" src="photos/playlists/chiayi-2026-allday.jpg" alt="" loading="lazy">
@@ -633,7 +633,7 @@
         return h ? h + ':' + pad(m) + ':' + pad(sec) : m + ':' + pad(sec);
       }
       const wave = document.getElementById('mixWave');
-      const WAVE = [84, 115, 117, 115, 116, 116, 92, 98, 102, 101, 103, 98, 122, 129, 129, 128, 106, 128, 123, 122, 123, 119, 115, 116, 117, 118, 124, 124, 120, 119, 99, 99, 97, 98, 118, 118, 117, 114, 113, 101, 109, 110, 106, 110, 111, 129, 115, 129, 118, 120, 123, 117, 127, 124, 117, 111, 112, 100, 107, 126, 107, 108, 122, 125, 129, 124, 124, 128, 125, 118, 93, 113, 118, 120, 108, 105, 94, 109, 110, 101, 99, 126, 127, 127, 97, 101, 127, 106, 70, 48];
+      const WAVE = [117, 120, 115, 117, 124, 126, 124, 125, 126, 117, 131, 128, 123, 129, 131, 129, 114, 113, 115, 114, 113, 114, 107, 109, 111, 108, 104, 105, 105, 105, 92, 120, 126, 127, 128, 126, 102, 100, 99, 101, 99, 115, 113, 115, 104, 115, 114, 116, 117, 116, 115, 114, 104, 104, 103, 98, 102, 102, 103, 103, 103, 99, 93, 91, 96, 94, 115, 117, 120, 116, 121, 121, 122, 119, 122, 119, 122, 122, 121, 114, 114, 113, 113, 114, 112, 111, 113, 112, 114, 61];
       function buildWave(){
         const n = Math.max(24, Math.min(WAVE.length, Math.floor(wave.clientWidth / 4)));
         ['waveBase', 'waveFill'].forEach(function(id){

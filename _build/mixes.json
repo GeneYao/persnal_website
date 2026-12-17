@@ -1,5 +1,190 @@
 [
  {
+  "slug": "huanchang-rensheng",
+  "title": "歡唱人生 | 基隆の老派午後 · 國台語老歌 DJ Set",
+  "sc_url": "https://soundcloud.com/geneyao/huanchang-rensheng-dj-set",
+  "dur": "1:08:14",
+  "cover": "mix-huanchang-rensheng.jpg",
+  "tracks": [
+   "WHY NOT - 一個人的下午",
+   "蘇慧倫 - 不為任何人動心",
+   "張雨生 - 若我告訴你其實我愛的只是你",
+   "伊能靜 - 情不自禁",
+   "關淑怡 - 親愛的",
+   "歐陽菲菲 - 擁抱",
+   "藍心湄 - 走路的女孩",
+   "范曉萱 - 你的甜蜜",
+   "草蜢 - 限時專送ABC",
+   "林暐哲 - 計程車",
+   "葉蒨文 - 瀟灑走一回",
+   "陳小雲 - 愛情的騙子我問你",
+   "謝金燕 - 含淚跳恰恰",
+   "陳小雲 - 愛情恰恰",
+   "陳盈潔 - 快樂的出帆",
+   "陳雷 - 歡喜就好",
+   "葉啟田 - 媽媽請你也保重",
+   "江蕙 - 酒後的心聲"
+  ],
+  "desc_en": [
+   "Classic Mandarin and Taiwanese songs from years past, played in an old school karaoke room in Keelung for an easy afternoon of tea, listening and singing along."
+  ],
+  "desc_zh": [
+   "那些年的國台語老歌，在基隆三連棟的老派卡啦OK裡，陪大家喝茶、聽歌、唱歌，度過一個悠閒的午後。"
+  ],
+  "credits": [],
+  "spotify": "https://open.spotify.com/playlist/2w4gMrihhqx9MN9RarYQDF",
+  "when": {
+   "zh": "2026.12.13 SUN · 親朋卡啦OK · 基隆",
+   "en": "2026.12.13 SUN · 親朋卡啦OK · Keelung"
+  },
+  "wave": [
+   117,
+   120,
+   115,
+   117,
+   124,
+   126,
+   124,
+   125,
+   126,
+   117,
+   131,
+   128,
+   123,
+   129,
+   131,
+   129,
+   114,
+   113,
+   115,
+   114,
+   113,
+   114,
+   107,
+   109,
+   111,
+   108,
+   104,
+   105,
+   105,
+   105,
+   92,
+   120,
+   126,
+   127,
+   128,
+   126,
+   102,
+   100,
+   99,
+   101,
+   99,
+   115,
+   113,
+   115,
+   104,
+   115,
+   114,
+   116,
+   117,
+   116,
+   115,
+   114,
+   104,
+   104,
+   103,
+   98,
+   102,
+   102,
+   103,
+   103,
+   103,
+   99,
+   93,
+   91,
+   96,
+   94,
+   115,
+   117,
+   120,
+   116,
+   121,
+   121,
+   122,
+   119,
+   122,
+   119,
+   122,
+   122,
+   121,
+   114,
+   114,
+   113,
+   113,
+   114,
+   112,
+   111,
+   113,
+   112,
+   114,
+   61
+  ],
+  "pub": "Thu, 17 Dec 2026 02:59:54 +0000",
+  "youtube": "https://www.youtube.com/watch?v=r5fYN8Lj9R8",
+  "youtube_embed": "r5fYN8Lj9R8",
+  "vibe": {
+   "mid_fr": 1.12,
+   "left": [
+    {
+     "file": "huanchang-1.jpg",
+     "alt": "Gene 比著讚坐在卡啦OK角落，背後是旋轉燈球與紅色布條"
+    },
+    {
+     "file": "huanchang-2.jpg",
+     "alt": "斜角拍下 Gene 低頭操作 DJ 控台，背景是卡啦OK的酒櫃與設備"
+    },
+    {
+     "file": "huanchang-3.jpg",
+     "alt": "彩色旋轉燈球在牆面投出放射狀光影，前方擺著綠色盆栽"
+    }
+   ],
+   "mid": [
+    {
+     "file": "huanchang-4.jpg",
+     "alt": "Gene 一手扶著耳機，在酒櫃與擴大機前的 DJ 台後望向一旁",
+     "wide": true
+    },
+    {
+     "file": "huanchang-5.jpg",
+     "alt": "Gene 穿著暗紅外套與黑色針織領帶，在 DJ 台後開心地笑"
+    },
+    {
+     "file": "huanchang-6.jpg",
+     "alt": "圍著桌子喝茶聊天、唱歌點歌的客人，天花板灑滿彩色燈球的光點",
+     "wide": true
+    },
+    {
+     "file": "huanchang-7.jpg",
+     "alt": "Gene 戴著耳機專注看著筆電，後方是紅色掛曆"
+    }
+   ],
+   "right": [
+    {
+     "file": "huanchang-8.jpg",
+     "alt": "Gene 戴著耳機側身站在 DJ 台旁，手裡拿著水瓶"
+    },
+    {
+     "file": "huanchang-9.jpg",
+     "alt": "Gene 在吧台後操作電腦，吧台上擺著小小的聖誕樹"
+    },
+    {
+     "file": "huanchang-10.jpg",
+     "alt": "卡啦OK設備與老酒瓶整齊擺在牆上的層架"
+    }
+   ]
+  }
+ },
+ {
   "slug": "fire-in-motion",
   "title": "Fire in Motion | Live at Art Week Chiayi 2026",
   "sc_url": "https://soundcloud.com/geneyao/fire-in-motion-live-at-art",

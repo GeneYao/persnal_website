@@ -61,6 +61,7 @@ def s(slug): return ('DJ Set', f'https://geneyao.com/mix/{slug}/')
 # (date, (title zh, en), (city zh, en), [(label, href)])
 EVENTS = {
     '2026': [
+        ('12.13', ('歡唱人生｜基隆の老派午後', 'Karaoke Life｜An Old School Afternoon in Keelung'), ('基隆', 'Keelung'), [s('huanchang-rensheng')]),
         ('11.14–15', ('嘉義藝術日常 2026｜DJ 演出與全日歌單策劃', 'Art Week Chiayi 2026, DJ Set and Full Day Curation'),
          ('嘉義', 'Chiayi'),
          [s('fire-in-motion'), ('歌單', 'https://geneyao.com/playlists/art-week-chiayi-2026/')]),

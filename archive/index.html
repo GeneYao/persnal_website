@@ -123,6 +123,12 @@
     .action-row .btn{ padding: 0 13px; font-size:11.5px; gap:7px; }
     .action-row .btn svg{ width:14px; height:14px; }
   }
+  /* phones: three link buttons (SoundCloud, YouTube, Spotify) must fit one row without widening the page */
+  @media (max-width: 520px){
+    .links{ gap:6px; flex-wrap:wrap; }
+    .action-row .btn{ padding: 0 11px; font-size:11px; letter-spacing:.03em; gap:6px; }
+    .action-row .btn svg{ width:13px; height:13px; }
+  }
   .tracklist{ padding-block: 8px 80px; }
   .tracklist h2{ font-size: 32px; }
   .tracklist ol{ list-style:none; margin: 28px 0 0; padding:0; border-top:1px solid var(--line); }
@@ -262,12 +268,13 @@
   </header>
 
   <div class="arch-tabs" role="tablist">
-    <button type="button" role="tab" data-tab="mixes" aria-selected="true">Mixes <i>11</i></button>
+    <button type="button" role="tab" data-tab="mixes" aria-selected="true">Mixes <i>12</i></button>
     <button type="button" role="tab" data-tab="playlists" aria-selected="false">Playlists <i>2</i></button>
   </div>
 
   <section class="arch-grid" id="mixes">
-    <a class="acard" href="../mix/fire-in-motion/"><div class="acover"><img src="../photos/mix-fire-in-motion.jpg" alt="Fire in Motion | Live at Art Week Chiayi 2026 artwork" loading="lazy"><span class="badge">Latest</span></div><h3>Fire in Motion | Live at Art Week Chiayi 2026</h3><div class="ameta">1:15:49 · 18 TRACKS</div></a>
+    <a class="acard" href="../mix/huanchang-rensheng/"><div class="acover"><img src="../photos/mix-huanchang-rensheng.jpg" alt="歡唱人生 | 基隆の老派午後 · 國台語老歌 DJ Set artwork" loading="lazy"><span class="badge">Latest</span></div><h3>歡唱人生 | 基隆の老派午後 · 國台語老歌 DJ Set</h3><div class="ameta">1:08:14 · 18 TRACKS</div></a>
+    <a class="acard" href="../mix/fire-in-motion/"><div class="acover"><img src="../photos/mix-fire-in-motion.jpg" alt="Fire in Motion | Live at Art Week Chiayi 2026 artwork" loading="lazy"></div><h3>Fire in Motion | Live at Art Week Chiayi 2026</h3><div class="ameta">1:15:49 · 18 TRACKS</div></a>
     <a class="acard" href="../mix/lultimo-tuffo/"><div class="acover"><img src="../photos/mix.jpg" alt="L&#x27;ultimo Tuffo | From Mediterranean Breeze to Italo artwork" loading="lazy"></div><h3>L'ultimo Tuffo | From Mediterranean Breeze to Italo</h3><div class="ameta">1:17:45 · 18 TRACKS</div></a>
     <a class="acard" href="../mix/yes-fil-we-can-boogie/"><div class="acover"><img src="../photos/mix-yes-fil-we-can-boogie.jpg" alt="Yes Fil, We Can Boogie | Late 70&#x27;s Funk/Disco Retro Groove artwork" loading="lazy"></div><h3>Yes Fil, We Can Boogie | Late 70's Funk/Disco Retro Groove</h3><div class="ameta">1:01:15 · 14 TRACKS</div></a>
     <a class="acard" href="../mix/yu-ye-chu-jian/"><div class="acover"><img src="../photos/mix-yu-ye-chu-jian.jpg" alt="雨夜初見 | 80s Cantopop &amp; Mandopop Mix artwork" loading="lazy"></div><h3>雨夜初見 | 80s Cantopop &amp; Mandopop Mix</h3><div class="ameta">2:04:32 · 32 TRACKS</div></a>
