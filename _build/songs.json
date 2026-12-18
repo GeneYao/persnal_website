@@ -1,5 +1,62 @@
 [
  {
+  "date": "2026-12-21",
+  "songs": [
+   {
+    "title": "This Christmas",
+    "artist": "Donny Hathaway",
+    "cover": "donny-hathaway-this-christmas.jpg",
+    "blurb_zh": "想說應景一下聖誕節，選了一首很喜歡的 soul，今年冬天真的好熱，不知道為什麼，這樣的溫度好像蠻適合這首歌的。",
+    "link": "https://www.youtube.com/watch?v=PhKVSZsRxQM",
+    "spotify": "https://open.spotify.com/track/7MSYSOobsombc1mbDWFxtD",
+    "apple": "https://music.apple.com/tw/album/this-christmas/281714087?i=281714391",
+    "genre": "Soul · R&B"
+   },
+   {
+    "title": "I WISH",
+    "artist": "Original Love",
+    "cover": "original-love-i-wish.jpg",
+    "blurb_zh": "一直很喜歡 Original Love 的作品，想說開車的時候就來好好聽他的專輯，聽到這首蠻喜歡的，也很有聖誕氛圍。",
+    "link": "https://www.youtube.com/watch?v=wKXsEWPR5DU",
+    "spotify": "https://open.spotify.com/track/2frI25uK6LBc4pz516ltZE",
+    "apple": "https://music.apple.com/tw/album/i-wish/1442715241?i=1442716016",
+    "genre": "J-Pop · Soul"
+   },
+   {
+    "title": "Head Over Heels",
+    "artist": "Tears For Fears",
+    "cover": "tears-for-fears-head-over-heels.jpg",
+    "blurb_zh": "這週一去試聽監聽喇叭的時候，跟中年吉他手賣家一起試聽的音樂。雖然相差一個世代，還是可以因為音樂喜好聊得非常開心，回來之後就一直聽。",
+    "link": "https://www.youtube.com/watch?v=CsHiG-43Fzg",
+    "spotify": "https://open.spotify.com/track/0aF9m87P8Tja3NUMv4DfHt",
+    "apple": "https://music.apple.com/tw/album/head-over-heels-broken/1440825207?i=1440825298",
+    "genre": "New Wave · Synth-pop"
+   },
+   {
+    "title": "In Love With a Friend",
+    "artist": "Deep Dish",
+    "cover": "deep-dish-in-love-with-a-friend.jpg",
+    "blurb_zh": "被一個資深 DJ 推薦的團體，一聽就中，感覺他們跟我聆聽的音樂很接近。這首有一種很浪漫、粉紅泡泡的感覺，非常喜歡。",
+    "link": "https://www.youtube.com/watch?v=IwihcuRPELg",
+    "spotify": "https://open.spotify.com/track/3zM4jeLlJHGJKn2fYu3dGf",
+    "apple": "https://music.apple.com/tw/album/in-love-with-a-friend-album-mix/1754122988?i=1754123363",
+    "genre": "Progressive House · Electronic"
+   },
+   {
+    "title": "Bella Fantasia",
+    "artist": "The Zenmenn",
+    "cover": "the-zenmenn-bella-fantasia.jpg",
+    "blurb_zh": "這是上次在嘉義放的 set 的其中一首，有一種很溫暖、木質調的感覺，結尾還用了〈Last Christmas〉的旋律，非常棒的一首歌。",
+    "link": "https://www.youtube.com/watch?v=uljD5hotdQg",
+    "spotify": "https://open.spotify.com/track/2oVB1f6SNc4XKWza8kEFhI",
+    "apple": "https://music.apple.com/tw/album/bella-fantasia/1559280266?i=1559280275",
+    "genre": "Balearic · Jazz-Fusion"
+   }
+  ],
+  "hook": "給自己的聖誕禮物",
+  "intro_zh": "結束週日在基隆的演出，好好休息了一下，把演出錄製的影片剪輯後製，蠻滿意這次的成果的。聖誕節要到了，買給自己一個新的監聽喇叭。天氣異常地熱，很特別的一個冬天。"
+ },
+ {
   "date": "2026-12-14",
   "songs": [
    {
