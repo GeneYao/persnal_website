@@ -1,5 +1,62 @@
 [
  {
+  "date": "2027-01-04",
+  "songs": [
+   {
+    "title": "Song of Abayi",
+    "artist": "Emahoy Tsege Mariam Gebru",
+    "cover": "emahoy-song-of-abayi.jpg",
+    "blurb_zh": "這是我很喜歡的一首衣索比亞爵士鋼琴，簡單的旋律，不知為何就可以勾起我內心深處的某一塊，常常在需要平靜的時候聆聽這首歌。",
+    "link": "https://www.youtube.com/watch?v=c5KCfomUgVE",
+    "spotify": "https://open.spotify.com/track/185EiYT58r61hdnHxjKVzT",
+    "apple": "https://music.apple.com/tw/album/song-of-abayi/1658820274?i=1658820354",
+    "genre": "Solo Piano · Ethiopian"
+   },
+   {
+    "title": "月光",
+    "artist": "陳明章",
+    "cover": "chen-ming-chang-moonlight.jpg",
+    "blurb_zh": "這是我在去年九月，幫一個紀錄片暖場用的音樂，當時生活經歷了一些變動，聽到這首有一種療癒的感覺，很適合獨處的時候聽。",
+    "link": "https://www.youtube.com/watch?v=fS6_3S19X1M",
+    "spotify": "https://open.spotify.com/track/13xvDhv3q69VfMdO7PUzNS",
+    "apple": "https://music.apple.com/tw/album/%E6%9C%88%E5%85%89/1757987522?i=1757987529",
+    "genre": "電影配樂"
+   },
+   {
+    "title": "灕江水",
+    "artist": "竇唯",
+    "cover": "dou-wei-li-jiang-shui.jpg",
+    "blurb_zh": "這算是竇唯裡面我最常聽的一首，吉他的 tone 我非常喜歡，很有厚度，整首歌的意境很好，很像一幅山水畫，非常有層次，觸動我的心。",
+    "link": "https://www.youtube.com/watch?v=p3VQJPQoX2U",
+    "spotify": "https://open.spotify.com/track/0H9x7eRPBPbn4e9UFDeknn",
+    "apple": "https://music.apple.com/tw/album/%E7%81%95%E6%B1%9F%E6%B0%B4/1616833810?i=1616833823",
+    "genre": "Ambient · Chinese Rock"
+   },
+   {
+    "title": "View from My Window",
+    "artist": "Hiroshi Yoshimura",
+    "cover": "hiroshi-yoshimura-view-from-my-window.jpg",
+    "blurb_zh": "剛開始接觸吉村弘聽到的音樂，這首歌很有畫面感，很像坐在自己的書房內，平靜地欣賞窗外的藍天白雲，也是我在家看書時很常聽的音樂。",
+    "link": "https://www.youtube.com/watch?v=i21ebibIJF4",
+    "spotify": "https://open.spotify.com/track/2jCIoOeoETFuGvhzaOMJtn",
+    "apple": "https://music.apple.com/tw/album/view-from-my-window/1773946851?i=1773946927",
+    "genre": "Ambient · Kankyō Ongaku"
+   },
+   {
+    "title": "森の目覚め",
+    "artist": "小久保 隆",
+    "cover": "takashi-kokubo-mori-no-mezame.jpg",
+    "blurb_zh": "這是淡水一間唱片行通風屋推薦給我的音樂，回家聽的時候非常驚艷，怎麼可以把大自然的聲音運用得如此出神入化，非常細膩好聽。",
+    "link": "https://www.youtube.com/watch?v=qAvCfWyIwX4",
+    "spotify": "https://open.spotify.com/track/6Tcgzb7HKj5EVUSJIY9mU0",
+    "apple": "https://music.apple.com/tw/album/%E6%A3%AE%E3%81%AE%E7%9B%AE%E8%A6%9A%E3%82%81/1873081429?i=1873081438",
+    "genre": "Ambient · New Age"
+   }
+  ],
+  "hook": "內觀的一週",
+  "intro_zh": "內觀的一週，出發前把這邊的東西寫好，這週就分享一些比較平靜的音樂。"
+ },
+ {
   "date": "2026-12-28",
   "songs": [
    {
