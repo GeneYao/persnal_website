@@ -1,5 +1,62 @@
 [
  {
+  "date": "2027-01-11",
+  "songs": [
+   {
+    "title": "Morgenspaziergang",
+    "artist": "Kraftwerk",
+    "cover": "kraftwerk-morgenspaziergang.jpg",
+    "blurb_zh": "內觀剛出來好適合這首，用笛子當引子，再用一些電子音效和樂器，把晨間散步描述得非常精準，我常常一聽就被吸進去了。",
+    "link": "https://www.youtube.com/watch?v=WGxoEfLK3uY",
+    "spotify": "https://open.spotify.com/track/4VCcq0ZqjZ2VpDthdTd03c",
+    "apple": "https://music.apple.com/tw/album/morgenspaziergang/726154713?i=726155192",
+    "genre": "Krautrock · Electronic"
+   },
+   {
+    "title": "Sabena",
+    "artist": "Greg Foat, Gigi Masin",
+    "cover": "greg-foat-gigi-masin-sabena.jpg",
+    "blurb_zh": "這首的鋼琴，讓我聯想到 Bill Evans 的 Peace Piece，搭配上環境的電子聲響，用鋼琴的旋律，瞬間可以讓整個空間靜下來。",
+    "link": "https://www.youtube.com/watch?v=J02IpPs43HQ",
+    "spotify": "https://open.spotify.com/track/0SnDaos7M7MgyHDTJH1B7G",
+    "apple": "https://music.apple.com/tw/album/sabena/1663262635?i=1663262643",
+    "genre": "Ambient · Jazz"
+   },
+   {
+    "title": "Sa Fosca",
+    "artist": "Joan Bibiloni",
+    "cover": "joan-bibiloni-sa-fosca.jpg",
+    "blurb_zh": "這是我很喜歡的一首 Balearic 音樂，吉他有點爵士有點後搖，也讓我想到 Pat Metheny，讓我聯想到小島上海邊的青青草原，迎著風聽著海浪的感覺。",
+    "link": "https://www.youtube.com/watch?v=jcQifO-Qymc",
+    "spotify": "https://open.spotify.com/track/05YR4clVSvkgQtN7MDtBUo",
+    "apple": "https://music.apple.com/tw/album/sa-fosca/718381486?i=718381734",
+    "genre": "Balearic · Guitar"
+   },
+   {
+    "title": "rise",
+    "artist": "sugar plant",
+    "cover": "sugar-plant-rise.jpg",
+    "blurb_zh": "當時在嘉義藝術日常播到這首歌，Vocal 一出來，馬上就為環境注入一股暖意，感覺場內的人距離都被拉近，注入一種流動。",
+    "link": "https://www.youtube.com/watch?v=sXaP6mzUlXA",
+    "spotify": "https://open.spotify.com/track/7zI7COP0QX8SrmEVlRCzJz",
+    "apple": "https://music.apple.com/tw/album/rise/1238304277?i=1238304657",
+    "genre": "Dream Pop · Slowcore"
+   },
+   {
+    "title": "Ocean",
+    "artist": "Brijean",
+    "cover": "brijean-ocean.jpg",
+    "blurb_zh": "這是我在年末一場地中海主題的活動，用到的音樂，很有海邊的氣息，流動感很好，旋律也很好聽，常常拿出來反覆聆聽。",
+    "link": "https://www.youtube.com/watch?v=EPVPuIsjqf8",
+    "spotify": "https://open.spotify.com/track/6rUPjRwq8gNoGxwFQ5z7PB",
+    "apple": "https://music.apple.com/tw/album/ocean/1536496733?i=1536496739",
+    "genre": "Dream Pop · House"
+   }
+  ],
+  "hook": "慢慢回到聲音裡",
+  "intro_zh": "十天的內觀結束了，慢慢回到有聲音的日子。這週四 1/14 晚上八點，我會在 Bar Echo Taipei 放歌，歡迎來坐坐。"
+ },
+ {
   "date": "2027-01-04",
   "songs": [
    {
