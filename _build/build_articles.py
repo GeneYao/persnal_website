@@ -292,6 +292,8 @@ ESSAY_CSS = """
   .essay h2{ margin-top:56px; line-height:1.35; }
   .essay figure{ margin:28px 0 0; }
   .essay figure img{ width:100%; height:auto; border-radius:16px; border:1px solid var(--line); box-shadow: var(--shadow); }
+  .essay figure.row{ display:flex; gap:12px; align-items:flex-start; }
+  .essay figure.row img{ flex:1 1 0; width:0; min-width:0; aspect-ratio:2/3; object-fit:cover; }
   .essay figure + p{ margin-top:28px; }
   .essay p.note{ font-size:14px; color: var(--ink-soft); }
   .essay .tbl{ margin-top:28px; overflow-x:auto; }
@@ -321,12 +323,21 @@ def figure(alt, src, slug):
         img = f'<a href="{url}" target="_blank" rel="noopener">{img}</a>'
     return f'<figure class="{"tall" if h > w * 1.2 and not chart else "wide"}">{img}</figure>'
 
+def figure_row(block, slug):
+    """Images on consecutive lines sit side by side at equal width."""
+    imgs = ''
+    for alt, src in re.findall(r'!\[([^\]]*)\]\(([^)\s/]+)\)', block):
+        w, h = img_size(os.path.join(OUT, 'photos', 'essays', slug, src))
+        imgs += f'<img src="../../photos/essays/{slug}/{src}" alt="{attr(alt)}" width="{w}" height="{h}" loading="lazy">'
+    return f'<figure class="row">{imgs}</figure>'
+
 def essay_html(md, slug):
     out = []
     for block in re.split(r'\n\s*\n', md.strip()):
         t = block.strip()
         im = re.fullmatch(r'!\[([^\]]*)\]\(([^)\s/]+)\)', t)
         if im: out.append(figure(im.group(1), im.group(2), slug))
+        elif re.fullmatch(r'!\[[^\]]*\]\([^)\s/]+\)(?:\s*\n\s*!\[[^\]]*\]\([^)\s/]+\))+', t): out.append(figure_row(t, slug))
         elif t.startswith('### '): out.append(f'<h3>{inline(t[4:])}</h3>')
         elif t.startswith('## '): out.append(f'<h2>{inline(t[3:])}</h2>')
         elif t.startswith('|'):
