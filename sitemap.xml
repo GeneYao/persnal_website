@@ -3,7 +3,8 @@
   <url><loc>https://geneyao.com/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
   <url><loc>https://geneyao.com/archive/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://geneyao.com/songs/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://geneyao.com/articles/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://geneyao.com/articles/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://geneyao.com/articles/nanhu/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://geneyao.com/articles/albums/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://geneyao.com/about/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://geneyao.com/mix/a-wash-of-verdant-haze/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -32,7 +33,7 @@
   <url><loc>https://geneyao.com/songs/2026-12-21/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://geneyao.com/songs/2026-12-28/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://geneyao.com/songs/2027-01-04/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://geneyao.com/songs/2027-01-11/</loc><priority>0.6</priority></url>
+  <url><loc>https://geneyao.com/songs/2027-01-11/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://geneyao.com/articles/albums/maiden-voyage/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://geneyao.com/articles/albums/nothing-much-better-to-do/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://geneyao.com/articles/albums/renaissance-the-masters-series-part-6-volume-2-cd2/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>

@@ -9,6 +9,10 @@ Usage (from the repo root):
 Reads  <vault>/20 Published/*.md  (and <vault>/10 Drafts/*.md with --include-drafts)
 whose front matter has  series: Albums & Mixes I Listened Through.
 Writes albums/index.html, albums/<slug>/index.html and photos/albums/<cover>.
+
+Essays (travel notes and other one-off posts) live in this repo: _build/essays/<slug>.md, with their
+images already in photos/essays/<slug>/. They become /articles/<slug>/ and are listed on /articles/.
+  python3 _build/build_articles.py --essays-only      # build the essays only, no Obsidian vault needed
 """
 import argparse, glob, html, os, re, subprocess, sys
 
@@ -21,6 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--vault', default=os.path.expanduser('~/GeneYao'))
 ap.add_argument('--out', default=ROOT)
 ap.add_argument('--include-drafts', action='store_true')
+ap.add_argument('--essays-only', action='store_true')
 args = ap.parse_args()
 OUT, VAULT = args.out, args.vault
 SERIES = 'Albums & Mixes I Listened Through'
@@ -279,9 +284,99 @@ def build_index(arts, covers):
     for a in arts:
         write(os.path.join(OUT, 'albums', a['slug'], 'index.html'), redirect_page(f'/articles/{CAT}/{a["slug"]}/'))
 
+# ---- essays ----------------------------------------------------------------
+ESSAY_CSS = """
+  .art-hero{ width:100%; height:auto; border-radius:22px; border:1px solid var(--line); box-shadow: var(--shadow); }
+  .essay-head h1{ margin-top:32px; font-size: clamp(30px, 5vw, 50px); line-height:1.25; }
+  .essay h3{ margin-top:34px; font-size:23px; color: var(--accent); }
+  .essay h2{ margin-top:56px; line-height:1.35; }
+  .essay figure{ margin:28px 0 0; }
+  .essay figure img{ width:100%; height:auto; border-radius:16px; border:1px solid var(--line); box-shadow: var(--shadow); }
+  .essay figure + p{ margin-top:28px; }
+  .essay figure.tall{ max-width:440px; margin-inline:auto; }
+  .essay p.note{ font-size:14px; color: var(--ink-soft); }
+  .essay .tbl{ margin-top:28px; overflow-x:auto; }
+  .essay table{ width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.6; }
+  .essay th, .essay td{ padding:10px 10px 10px 0; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  .essay th{ font-weight:600; color: var(--ink-soft); }
+  .essay td:first-child, .essay td:nth-child(n+3), .essay th{ white-space:nowrap; }
+  .essay td:nth-child(2){ min-width:150px; }
+  @media (max-width: 640px){ .essay table{ font-size:12.5px; } .essay th, .essay td{ padding-right:7px; } .essay td:nth-child(2){ min-width:96px; } }
+  @media (min-width: 900px){ .essay figure.wide{ margin-inline:-90px; } }
+"""
+
+def img_size(path):
+    """Width and height of a JPEG, read from its header (no extra packages needed)."""
+    b = open(path, 'rb').read(); i = 2
+    while i < len(b):
+        mark, size = b[i + 1], int.from_bytes(b[i + 2:i + 4], 'big')
+        if mark in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+        i += 2 + size
+    raise SystemExit(f'Not a JPEG: {path}')
+
+def figure(alt, src, slug):
+    w, h = img_size(os.path.join(OUT, 'photos', 'essays', slug, src))
+    url, chart = f'../../photos/essays/{slug}/{src}', src.startswith(('map-', 'elevation'))
+    img = f'<img src="{url}" alt="{attr(alt)}" width="{w}" height="{h}" loading="lazy">'
+    if chart:   # maps and charts open at full size, so they can be zoomed on a phone
+        img = f'<a href="{url}" target="_blank" rel="noopener">{img}</a>'
+    return f'<figure class="{"tall" if h > w * 1.2 and not chart else "wide"}">{img}</figure>'
+
+def essay_html(md, slug):
+    out = []
+    for block in re.split(r'\n\s*\n', md.strip()):
+        t = block.strip()
+        im = re.fullmatch(r'!\[([^\]]*)\]\(([^)\s/]+)\)', t)
+        if im: out.append(figure(im.group(1), im.group(2), slug))
+        elif t.startswith('### '): out.append(f'<h3>{inline(t[4:])}</h3>')
+        elif t.startswith('## '): out.append(f'<h2>{inline(t[3:])}</h2>')
+        elif t.startswith('|'):
+            rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in t.split('\n')]
+            out.append('<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
+                       + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</tbody></table></div>')
+        elif re.fullmatch(r'\*[^*]+\*', t): out.append(f'<p class="note">{inline(t[1:-1])}</p>')
+        else: out.append('<p>' + '<br>'.join(inline(x) for x in t.split('\n')) + '</p>')
+    return '\n'.join(out)
+
+def build_essays():
+    """Write /articles/<slug>/ for every essay and list it on /articles/ in date order."""
+    index = os.path.join(OUT, 'articles', 'index.html')
+    page = open(index, encoding='utf-8').read()
+    page = re.sub(r'    <li data-essay>.*?</li>\n', '', page)
+    done = []
+    for p in sorted(glob.glob(os.path.join(B, 'essays', '*.md'))):
+        m, body = parse(p)
+        slug, title, date = os.path.basename(p)[:-3], m['title'], m['date']
+        cover = m['cover']; w, h = img_size(os.path.join(OUT, 'photos', 'essays', slug, cover))
+        chips = ''.join(f'<span class="chip">{esc(x)}</span>' for x in m.get('tags', []))
+        main = ('  <header class="art-head essay-head">\n'
+                f'    <img class="art-hero" src="../../photos/essays/{slug}/{cover}" alt="{attr(m.get("cover_alt", ""))}" width="{w}" height="{h}">\n'
+                f'    <h1>{esc(title)}</h1>\n    <div class="art-sub">{fmtdate(date)}</div>\n    <div class="chips">{chips}</div>\n  </header>\n'
+                f'  <article class="art-body essay">\n{essay_html(body, slug)}\n  </article>\n'
+                '  <section class="more">\n    <a class="btn solid" href="../">\n      <span class="lang-zh">看其他文章</span>\n'
+                '      <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg>\n    </a>\n  </section>\n' + SUBSCRIBE)
+        out = shell(title, m['excerpt'], f'articles/{slug}/', main, '../../', f'https://geneyao.com/photos/essays/{slug}/{cover}', top_href='../', top_label='Articles', contact=True)
+        write(os.path.join(OUT, 'articles', slug, 'index.html'), out.replace('</style>', ESSAY_CSS + '</style>', 1))
+        row = (f'    <li data-essay><a class="art-row" href="{slug}/"><img src="../photos/essays/{slug}/{cover}" alt="" loading="lazy">'
+               f'<div class="txt"><div class="hd"><h3>{"<br>".join(esc(x) for x in title.split(" - "))}</h3><div class="who">{fmtdate(date)}</div></div>'
+               f'<p class="ex">{esc(m["excerpt"])}</p><div class="chips">{chips}</div></div><span class="go" aria-hidden="true">{ARROW}</span></a></li>\n')
+        at = page.index('  </ul>', page.index('<ul class="art-list">'))
+        for li in re.finditer(r'    <li.*?<div class="who">([\d.]+)</div>.*?</li>\n', page):
+            if li.group(1) < fmtdate(date): at = li.start(); break
+        page = page[:at] + row + page[at:]
+        done.append(slug)
+    write(index, page)
+    print('built', len(done), 'essay(s):', ', '.join(done))
+
+if args.essays_only:
+    build_essays()
+    raise SystemExit
+
 arts = collect()
 if not arts:
     raise SystemExit('No articles found.')
 covers = [build_article(a) for a in arts]
 build_index(arts, covers)
+build_essays()
 print('built', len(arts), 'article(s):', ', '.join(a['slug'] for a in arts))
